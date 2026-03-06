@@ -1,0 +1,39 @@
+# ── Environment ───────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+
+
+# ── Python / Backend ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+venv/
+.venv/
+*.egg
+
+# ── Go ────────────────────────────────────────────────────────────
+backend-go/tmp/
+
+# ── Docker ────────────────────────────────────────────────────────
+postgres/
+
+# ── IDE / OS ──────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── Logs & Coverage ──────────────────────────────────────────────
+*.log
+coverage/
+htmlcov/
+.coverage

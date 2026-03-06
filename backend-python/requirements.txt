@@ -1,0 +1,13 @@
+fastapi[standard]
+uvicorn
+litellm
+ollama
+sqlalchemy[asyncio]
+asyncpg
+psycopg2-binary
+pydantic
+structlog
+httpx
+python-dotenv
+alembic
+python-jose[cryptography]

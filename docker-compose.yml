@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  # ── PostgreSQL ──────────────────────────────────────────────────
+  postgres:
+    image: postgres:15
+    container_name: intentscope-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: intentscope
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d intentscope"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ── Ollama (local LLM runtime) ─────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: intentscope-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  pgdata:
+    driver: local
+  ollama_data:
+    driver: local
