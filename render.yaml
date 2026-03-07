@@ -49,26 +49,3 @@ services:
         fromDatabase:
           name: intentscope-db
           property: connectionString
-
-  # ── Next.js Dashboard Frontend ───────────────────────────────────
-  - type: web
-    name: intentscope-frontend
-    env: node
-    plan: free
-    buildCommand: |
-      cd frontend
-      npm install
-      npm run build
-    startCommand: |
-      cd frontend
-      npm start
-    envVars:
-      - key: NEXT_PUBLIC_API_URL
-        fromService:
-          type: web
-          name: intentscope-api
-          envVarKey: RENDER_EXTERNAL_URL
-      - key: NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
-        sync: false
-      - key: CLERK_SECRET_KEY
-        sync: false
