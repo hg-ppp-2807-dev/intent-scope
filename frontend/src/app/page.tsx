@@ -27,7 +27,6 @@ export default function Home() {
           <Link href="/features" className="hover:text-white transition-colors">Features</Link>
           <Link href="/solutions" className="hover:text-white transition-colors">Solutions</Link>
           <Link href="/docs" className="hover:text-white transition-colors">Documentation</Link>
-          <Link href="/pricing" className="hover:text-white transition-colors">Pricing</Link>
         </div>
 
         <div className="flex items-center gap-4">
@@ -230,7 +229,6 @@ export default function Home() {
             <h3 className="text-xs font-bold text-white uppercase tracking-widest mb-6">Product</h3>
             <ul className="space-y-4 text-[var(--muted)]">
               <li><Link href="/features" className="hover:text-white transition-colors">Features</Link></li>
-              <li><Link href="/pricing" className="hover:text-white transition-colors">Pricing</Link></li>
               <li><Link href="/security" className="hover:text-white transition-colors">Security</Link></li>
               <li><Link href="/enterprise" className="hover:text-white transition-colors">Enterprise</Link></li>
             </ul>
