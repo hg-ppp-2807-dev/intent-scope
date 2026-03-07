@@ -1,9 +1,4 @@
-databases:
-  # ── PostgreSQL Database ──────────────────────────────────────────
-  - name: intentscope-db
-    plan: free # Change to starter or standard for production
-    databaseName: intentscope
-    user: intentscope_user
+
 
 services:
 
@@ -14,16 +9,16 @@ services:
     plan: free
     buildCommand: |
       cd backend-python
-      pip install -r requirements.txt
+      curl -LsSf https://astral.sh/uv/install.sh | sh
+      export PATH="$HOME/.local/bin:$PATH"
+      uv pip install --system -r requirements.txt
     startCommand: |
       cd backend-python
       alembic upgrade head
       uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: intentscope-db
-          property: connectionString
+        sync: false
       - key: CLERK_SECRET_KEY
         sync: false
       - key: OPENROUTER_API_KEY
@@ -46,6 +41,4 @@ services:
       ./validator
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: intentscope-db
-          property: connectionString
+        sync: false
