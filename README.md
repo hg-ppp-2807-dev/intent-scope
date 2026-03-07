@@ -166,37 +166,10 @@ This builds and starts all 5 containers:
 | `intentscope-validator` | ./backend-go | 8081 |
 | `intentscope-frontend` | ./frontend | 3000 |
 
-### Cloud Deployment Options
 
-| Platform | Service | Notes |
-|----------|---------|-------|
-| **Railway** | All-in-one | Connect repo → auto-deploys each service |
-| **Render** | Web Services | One service per Dockerfile |
-| **Fly.io** | Multi-region | Best for the Go validator edge deployment |
-| **Vercel** | Frontend only | Best for Next.js, pair with Railway for backend |
-| **Neon** | Database | Serverless PostgreSQL (swap `DATABASE_URL`) |
 
-### Deploy to Railway (Recommended)
 
-1. Push to GitHub
-2. Go to [railway.app](https://railway.app) → New Project → Deploy from GitHub
-3. Railway will auto-detect the `docker-compose.prod.yml`
-4. Add your environment variables in the Railway dashboard
-5. Done — Railway gives you public URLs for each service
 
-### Deploy Frontend to Vercel + Backend to Railway
-
-```bash
-# Frontend (Vercel)
-cd frontend
-npx vercel --prod
-
-# Backend (Railway)
-# Connect your GitHub repo at railway.app
-# Set NEXT_PUBLIC_API_URL to your Railway backend URL
-```
-
----
 
 ## 📁 Project Structure
 
@@ -256,15 +229,6 @@ The gateway auto-detects which provider to use:
 | 2️⃣ | **Mistral AI** | Pay-per-token | Get key at [console.mistral.ai](https://console.mistral.ai) | Higher quality responses |
 | 3️⃣ | **Ollama** | Completely free | Run `docker exec intentscope-ollama ollama pull llama3.2` | Local development only |
 
-### Production Database (Free Options)
-
-| Service | Free Tier | Notes |
-|---------|-----------|-------|
-| [**Neon**](https://neon.tech) | 0.5 GB, autoscale | Serverless PostgreSQL, best for this project |
-| [**Supabase**](https://supabase.com) | 500 MB | Includes auth (not needed, we use Clerk) |
-| [**Railway**](https://railway.app) | $5 credit/mo | PostgreSQL included in deploy |
-
----
 
 ## 🧪 API Endpoints
 
@@ -316,18 +280,8 @@ The gateway auto-detects which provider to use:
 - [x] Go token validator
 - [x] Docker deployment setup
 - [x] Recharts integration for usage graphs
-- [ ] Stripe billing integration
-- [ ] Rate limiting per key
-- [ ] WebSocket streaming support
-- [ ] Multi-tenant team management
 
----
 
-## 📄 License
-
-MIT — see [LICENSE](LICENSE) for details.
-
----
 
 <div align="center">
   <sub>Built with ❤️ by Pritam Priyabrata Palai</sub>
