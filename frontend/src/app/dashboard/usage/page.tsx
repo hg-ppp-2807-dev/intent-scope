@@ -29,16 +29,18 @@ export default function UsagePage() {
     };
 
     const tooltipStyle = {
-        contentStyle: { background: '#1a1a1a', border: '1px solid #333', borderRadius: '8px', fontSize: '12px', fontFamily: 'JetBrains Mono, monospace' },
-        itemStyle: { color: '#e8e4df' },
-        labelStyle: { color: '#6b6b6b', fontWeight: 600 },
+        contentStyle: { background: '#0a0a0a', border: '1px solid var(--border)', borderRadius: '4px', fontSize: '11px', fontFamily: 'JetBrains Mono, monospace' },
+        itemStyle: { color: '#f4f4f4' },
+        labelStyle: { color: 'var(--red)', fontWeight: 700 },
     };
 
     return (
-        <div className="mx-auto max-w-6xl page-enter">
-            <div className="mb-10">
-                <h1 className="text-3xl font-bold tracking-tight">Usage & Logs</h1>
-                <p className="text-sm mt-2" style={{ color: 'var(--muted)' }}>Request history and token consumption breakdown.</p>
+        <div className="mx-auto max-w-7xl page-enter">
+            <div className="flex items-center justify-between mb-8">
+                <div>
+                    <div className="text-[10px] font-bold tracking-widest uppercase mb-1" style={{ color: 'var(--muted)' }}>NETWORK TELEMETRY</div>
+                    <h1 className="text-2xl font-black tracking-tight">Live Intents & Usage</h1>
+                </div>
             </div>
 
             {loading ? (
@@ -48,104 +50,105 @@ export default function UsagePage() {
             ) : (
                 <>
                     {/* Charts */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
                         {/* Daily Requests Bar Chart */}
-                        <div className="rounded-xl p-6" style={{ background: 'var(--card)', border: '1px solid var(--border)' }}>
-                            <div className="flex items-center gap-2 mb-6">
-                                <div className="w-2 h-2 rounded-full" style={{ background: 'var(--red)', boxShadow: '0 0 8px var(--red)' }}></div>
-                                <h3 className="text-sm font-bold uppercase tracking-widest" style={{ color: 'var(--red)' }}>Daily Requests</h3>
+                        <div className="rounded-lg p-6" style={{ background: 'var(--card)', border: '1px solid var(--border)' }}>
+                            <div className="flex items-center justify-between mb-6">
+                                <h3 className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--red)' }}>Daily Requests</h3>
+                                <span className="text-[10px] font-mono" style={{ color: 'var(--muted)' }}>Last 14 Days</span>
                             </div>
                             {usage.length > 0 ? (
-                                <ResponsiveContainer width="100%" height={200}>
+                                <ResponsiveContainer width="100%" height={240}>
                                     <BarChart data={usage}>
                                         <XAxis dataKey="date" tick={{ fill: '#555', fontSize: 10, fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} />
-                                        <YAxis tick={{ fill: '#555', fontSize: 10, fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} width={32} />
                                         <Tooltip {...tooltipStyle} />
-                                        <Bar dataKey="requests" fill="#e84142" radius={[4, 4, 0, 0]} maxBarSize={28} />
+                                        <Bar dataKey="requests" fill="var(--red)" radius={[2, 2, 0, 0]} maxBarSize={28} />
                                     </BarChart>
                                 </ResponsiveContainer>
                             ) : (
-                                <div className="h-[200px] flex items-center justify-center">
-                                    <p className="text-xs" style={{ color: 'var(--muted)' }}>No data yet.</p>
+                                <div className="h-[240px] flex items-center justify-center">
+                                    <p className="text-xs font-mono" style={{ color: 'var(--muted)' }}>NO_DATA_AVAILABLE</p>
                                 </div>
                             )}
                         </div>
 
                         {/* Token Burn Rate Area Chart */}
-                        <div className="rounded-xl p-6" style={{ background: 'var(--card)', border: '1px solid var(--border)' }}>
-                            <div className="flex items-center gap-2 mb-6">
-                                <div className="w-2 h-2 rounded-full" style={{ background: 'var(--green)', boxShadow: '0 0 8px var(--green)' }}></div>
-                                <h3 className="text-sm font-bold uppercase tracking-widest" style={{ color: 'var(--green)' }}>Token Burn Rate</h3>
+                        <div className="rounded-lg p-6" style={{ background: 'var(--card)', border: '1px solid var(--border)' }}>
+                            <div className="flex items-center justify-between mb-6">
+                                <h3 className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--green)' }}>Token Burn Rate</h3>
+                                <span className="text-[10px] font-mono" style={{ color: 'var(--muted)' }}>Cumulative Value</span>
                             </div>
                             {usage.length > 0 ? (
-                                <ResponsiveContainer width="100%" height={200}>
+                                <ResponsiveContainer width="100%" height={240}>
                                     <AreaChart data={usage}>
                                         <defs>
-                                            <linearGradient id="greenGrad" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stopColor="#2ecc71" stopOpacity={0.25} />
-                                                <stop offset="100%" stopColor="#2ecc71" stopOpacity={0} />
+                                            <linearGradient id="greenGrad2" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stopColor="var(--green)" stopOpacity={0.4} />
+                                                <stop offset="100%" stopColor="var(--green)" stopOpacity={0} />
                                             </linearGradient>
                                         </defs>
                                         <XAxis dataKey="date" tick={{ fill: '#555', fontSize: 10, fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} />
-                                        <YAxis tick={{ fill: '#555', fontSize: 10, fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} width={40} />
                                         <Tooltip {...tooltipStyle} />
-                                        <Area type="monotone" dataKey="tokens" stroke="#2ecc71" strokeWidth={2} fill="url(#greenGrad)" dot={false} activeDot={{ r: 4, fill: '#2ecc71', stroke: '#0e0e0e', strokeWidth: 2 }} />
+                                        <Area type="monotone" dataKey="tokens" stroke="var(--green)" strokeWidth={2} fill="url(#greenGrad2)" dot={false} activeDot={{ r: 4, fill: 'var(--green)', stroke: '#0a0a0a', strokeWidth: 2 }} />
                                     </AreaChart>
                                 </ResponsiveContainer>
                             ) : (
-                                <div className="h-[200px] flex items-center justify-center">
-                                    <p className="text-xs" style={{ color: 'var(--muted)' }}>No data yet.</p>
+                                <div className="h-[240px] flex items-center justify-center">
+                                    <p className="text-xs font-mono" style={{ color: 'var(--muted)' }}>NO_DATA_AVAILABLE</p>
                                 </div>
                             )}
                         </div>
                     </div>
 
                     {/* Request Logs Table */}
-                    <div className="rounded-xl overflow-hidden" style={{ background: 'var(--card)', border: '1px solid var(--border)' }}>
-                        <div className="px-6 py-4 flex items-center gap-2" style={{ borderBottom: '1px solid var(--border)' }}>
-                            <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: 'var(--yellow)', boxShadow: '0 0 8px var(--yellow)' }}></div>
-                            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--yellow)' }}>Recent Requests</span>
+                    <div className="rounded-lg overflow-hidden" style={{ background: 'var(--card)', border: '1px solid var(--border)' }}>
+                        <div className="px-5 py-4 flex items-center gap-3" style={{ borderBottom: '1px solid var(--border)', background: '#110d0d' }}>
+                            <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: 'var(--red)', boxShadow: '0 0 8px var(--red)' }}></div>
+                            <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color: 'var(--red)' }}>Raw Intent Stream</span>
+                            <span className="text-[10px] font-mono ml-auto" style={{ color: 'var(--muted)' }}>LIMIT 25</span>
                         </div>
 
                         <div className="overflow-x-auto">
-                            <table className="w-full text-left text-sm">
+                            <table className="w-full text-left text-xs font-mono">
                                 <thead>
-                                    <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                                        <th className="px-6 py-3 text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--muted)' }}>Time</th>
-                                        <th className="px-6 py-3 text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--muted)' }}>Model</th>
-                                        <th className="px-6 py-3 text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--muted)' }}>Intent</th>
-                                        <th className="px-6 py-3 text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--muted)' }}>Risk</th>
-                                        <th className="px-6 py-3 text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--muted)' }}>Tokens</th>
-                                        <th className="px-6 py-3 text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--muted)' }}>Latency</th>
+                                    <tr style={{ borderBottom: '1px solid #2a2a2a', background: 'rgba(255,255,255,0.02)' }}>
+                                        <th className="px-5 py-3 font-bold tracking-widest" style={{ color: 'var(--muted)' }}>TIME</th>
+                                        <th className="px-5 py-3 font-bold tracking-widest" style={{ color: 'var(--muted)' }}>MODEL_NODE</th>
+                                        <th className="px-5 py-3 font-bold tracking-widest" style={{ color: 'var(--muted)' }}>INTENT_CLASS</th>
+                                        <th className="px-5 py-3 font-bold tracking-widest" style={{ color: 'var(--muted)' }}>RISK</th>
+                                        <th className="px-5 py-3 font-bold tracking-widest" style={{ color: 'var(--muted)' }}>TOKENS</th>
+                                        <th className="px-5 py-3 font-bold tracking-widest" style={{ color: 'var(--muted)' }}>LATENCY</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {requests.length === 0 ? (
-                                        <tr><td colSpan={6} className="px-6 py-10 text-center text-sm" style={{ color: 'var(--muted)' }}>
-                                            No logs yet. Try the Playground.
+                                        <tr><td colSpan={6} className="px-5 py-10 text-center text-xs" style={{ color: 'var(--muted)' }}>
+                                            AWAITING_TELEMETRY...
                                         </td></tr>
                                     ) : (
                                         requests.map((req) => (
-                                            <tr key={req.id} className="transition-colors" style={{ borderBottom: '1px solid #1a1a1a' }}
+                                            <tr key={req.id} className="transition-colors group" style={{ borderBottom: '1px solid rgba(255,255,255,0.02)' }}
                                                 onMouseEnter={e => (e.currentTarget.style.background = 'var(--card-hover)')}
                                                 onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
                                             >
-                                                <td className="px-6 py-3 whitespace-nowrap font-mono text-xs" style={{ color: 'var(--muted)' }}>
-                                                    {new Date(req.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+                                                <td className="px-5 py-3 whitespace-nowrap" style={{ color: '#888' }}>
+                                                    {new Date(req.created_at).toLocaleTimeString([], { hour12: false })}
                                                 </td>
-                                                <td className="px-6 py-3 font-mono text-xs" style={{ color: 'var(--yellow)' }}>{req.model}</td>
-                                                <td className="px-6 py-3">
+                                                <td className="px-5 py-3" style={{ color: 'var(--yellow)' }}>{req.model}</td>
+                                                <td className="px-5 py-3">
                                                     {req.intent_category ? (
-                                                        <span className="text-xs font-semibold px-2 py-1 rounded" style={{ background: 'var(--red-dim)', color: 'var(--red)' }}>{req.intent_category}</span>
-                                                    ) : "—"}
+                                                        <span className="px-2 py-1 rounded" style={{ border: '1px solid var(--red)', color: 'var(--red)', background: 'var(--red-dim)' }}>
+                                                            {req.intent_category}
+                                                        </span>
+                                                    ) : <span className="opacity-30">UNKNOWN</span>}
                                                 </td>
-                                                <td className="px-6 py-3">
-                                                    <span className="text-xs font-bold uppercase" style={{ color: riskColor(req.risk_level) }}>
+                                                <td className="px-5 py-3">
+                                                    <span className="uppercase" style={{ color: riskColor(req.risk_level), textShadow: `0 0 10px ${riskColor(req.risk_level)}` }}>
                                                         {req.risk_level || "—"}
                                                     </span>
                                                 </td>
-                                                <td className="px-6 py-3 font-mono text-xs">{req.total_tokens || 0}</td>
-                                                <td className="px-6 py-3 font-mono text-xs" style={{ color: 'var(--muted)' }}>{Math.round(req.latency_ms)}ms</td>
+                                                <td className="px-5 py-3">{req.total_tokens || 0}</td>
+                                                <td className="px-5 py-3" style={{ color: '#888' }}>{Math.round(req.latency_ms)}ms</td>
                                             </tr>
                                         ))
                                     )}

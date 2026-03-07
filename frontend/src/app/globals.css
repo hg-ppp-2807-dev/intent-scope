@@ -2,18 +2,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0e0e0e;
-  --foreground: #e8e4df;
-  --card: #181818;
-  --card-hover: #1f1f1f;
-  --border: #2a2a2a;
-  --red: #e84142;
-  --red-dim: rgba(232, 65, 66, 0.12);
-  --yellow: #f5a623;
-  --yellow-dim: rgba(245, 166, 35, 0.12);
-  --green: #2ecc71;
-  --green-dim: rgba(46, 204, 113, 0.12);
-  --muted: #6b6b6b;
+  --background: #0a0a0a;
+  --foreground: #f4f4f4;
+  --card: #141112;
+  --card-hover: #1f1819;
+  --border: #3a2a2a;
+  --red: #ff3344;
+  --red-dim: rgba(255, 51, 68, 0.12);
+  --yellow: #ff9900;
+  --yellow-dim: rgba(255, 153, 0, 0.12);
+  --green: #00ff9d;
+  --green-dim: rgba(0, 255, 157, 0.12);
+  --muted: #888888;
 }
 
 @theme inline {

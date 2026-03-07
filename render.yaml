@@ -1,0 +1,73 @@
+services:
+  # ── PostgreSQL Database ──────────────────────────────────────────
+  - type: pgo
+    name: intentscope-db
+    plan: free # Change to starter or standard for production
+    databaseName: intentscope
+    user: intentscope_user
+
+  # ── Python Gateway API ───────────────────────────────────────────
+  - type: web
+    name: intentscope-api
+    env: python
+    plan: free
+    buildCommand: |
+      cd backend-python
+      pip install -r requirements.txt
+    startCommand: |
+      cd backend-python
+      alembic upgrade head
+      uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: intentscope-db
+          property: connectionString
+      - key: CLERK_SECRET_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: OLLAMA_URL
+        value: "http://localhost:11434" # Ollama won't run on Render natively; rely on OpenRouter/Mistral
+
+  # ── Go Token Validator ───────────────────────────────────────────
+  - type: web
+    name: intentscope-validator
+    env: go
+    plan: free
+    buildCommand: |
+      cd backend-go
+      go build -o validator .
+    startCommand: |
+      cd backend-go
+      ./validator
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: intentscope-db
+          property: connectionString
+
+  # ── Next.js Dashboard Frontend ───────────────────────────────────
+  - type: web
+    name: intentscope-frontend
+    env: node
+    plan: free
+    buildCommand: |
+      cd frontend
+      npm install
+      npm run build
+    startCommand: |
+      cd frontend
+      npm start
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        fromService:
+          type: web
+          name: intentscope-api
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+        sync: false
+      - key: CLERK_SECRET_KEY
+        sync: false

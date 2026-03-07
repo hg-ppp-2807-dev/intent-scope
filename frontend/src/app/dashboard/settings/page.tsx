@@ -36,27 +36,29 @@ export default function SettingsPage() {
     );
 
     return (
-        <div className="mx-auto max-w-4xl page-enter">
-            <div className="flex items-center justify-between mb-10">
+        <div className="mx-auto max-w-5xl page-enter">
+            <div className="flex items-center justify-between mb-8">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
-                    <p className="text-sm mt-2" style={{ color: 'var(--muted)' }}>Configure gateway behaviour.</p>
+                    <div className="text-[10px] font-bold tracking-widest uppercase mb-1" style={{ color: 'var(--muted)' }}>SYSTEM CONFIGURATION</div>
+                    <h1 className="text-3xl font-black tracking-tight">System Logs & Control</h1>
                 </div>
                 {saved && (
-                    <span className="text-xs font-bold px-4 py-2 rounded-full" style={{ background: 'var(--green-dim)', color: 'var(--green)' }}>✓ Saved</span>
+                    <span className="text-[10px] font-mono tracking-widest px-3 py-1 bg-[var(--green-dim)] text-[var(--green)] border border-[var(--green)]">
+                        + SYS_UPDATED
+                    </span>
                 )}
             </div>
 
-            <div className="rounded-xl p-7 space-y-0" style={{ background: 'var(--card)', border: '1px solid var(--border)' }}>
+            <div className="rounded-lg p-0" style={{ background: 'var(--card)', border: '1px solid var(--border)' }}>
                 {/* Model */}
-                <div className="flex items-center justify-between py-6" style={{ borderBottom: '1px solid var(--border)' }}>
+                <div className="flex items-center justify-between p-6" style={{ borderBottom: '1px solid var(--border)' }}>
                     <div>
-                        <h3 className="font-semibold">Default Model</h3>
-                        <p className="text-xs mt-1" style={{ color: 'var(--muted)' }}>Fallback when intent is ambiguous. Complex tasks auto-upgrade.</p>
+                        <h3 className="text-sm font-bold uppercase tracking-widest">Default Fallback Node</h3>
+                        <p className="text-xs mt-1 font-mono uppercase" style={{ color: 'var(--muted)' }}>Fallback trajectory when intent classification fails</p>
                     </div>
                     <select
-                        className="rounded-lg px-4 py-2.5 text-sm outline-none min-w-[220px] cursor-pointer"
-                        style={{ background: '#0e0e0e', border: '1px solid var(--border)', color: 'var(--foreground)' }}
+                        className="bg-[#0a0a0a] rounded px-4 py-3 text-xs font-mono outline-none min-w-[260px] cursor-pointer"
+                        style={{ border: '1px solid var(--border)', color: 'var(--yellow)' }}
                         value={s.default_model}
                         onChange={e => { setS({ ...s, default_model: e.target.value }); save({ default_model: e.target.value }); }}
                     >
@@ -65,51 +67,54 @@ export default function SettingsPage() {
                 </div>
 
                 {/* Budget */}
-                <div className="flex items-center justify-between py-6" style={{ borderBottom: '1px solid var(--border)' }}>
+                <div className="flex items-center justify-between p-6" style={{ borderBottom: '1px solid var(--border)' }}>
                     <div>
-                        <h3 className="font-semibold">Strict Budget</h3>
-                        <p className="text-xs mt-1" style={{ color: 'var(--muted)' }}>Block requests when projected cost exceeds remaining budget.</p>
+                        <h3 className="text-sm font-bold uppercase tracking-widest">Strict Budget Enforcement</h3>
+                        <p className="text-xs mt-1 font-mono uppercase" style={{ color: 'var(--muted)' }}>Hard termination on max token exhaust</p>
                     </div>
                     <button
                         onClick={() => { const v = !s.strict_budget; setS({ ...s, strict_budget: v }); save({ strict_budget: v }); }}
-                        className="w-12 h-7 rounded-full relative transition-colors duration-200"
-                        style={{ background: s.strict_budget ? 'var(--green)' : '#333' }}
+                        className="w-12 h-6 rounded flex items-center px-1 transition-colors"
+                        style={{ background: s.strict_budget ? 'var(--red-dim)' : 'transparent', border: `1px solid ${s.strict_budget ? 'var(--red)' : 'var(--border)'}` }}
                     >
-                        <div className="w-5 h-5 rounded-full bg-white absolute top-1 transition-all duration-200" style={{ left: s.strict_budget ? '26px' : '4px' }}></div>
+                        <div className="w-4 h-4 rounded-sm transition-all" style={{ background: s.strict_budget ? 'var(--red)' : '#333', transform: `translateX(${s.strict_budget ? '22px' : '0'})` }}></div>
                     </button>
                 </div>
 
                 {/* Purge */}
-                <div className="flex items-center justify-between py-6">
+                <div className="flex items-center justify-between p-6">
                     <div>
-                        <h3 className="font-semibold">Auto-Purge Sensitive</h3>
-                        <p className="text-xs mt-1" style={{ color: 'var(--muted)' }}>Remove logs flagged as sensitive after 24h.</p>
+                        <h3 className="text-sm font-bold uppercase tracking-widest">Auto-Purge Telemetry</h3>
+                        <p className="text-xs mt-1 font-mono uppercase" style={{ color: 'var(--muted)' }}>Erase classified sensitive data after 24h T-minus</p>
                     </div>
                     <button
                         onClick={() => { const v = !s.auto_purge_sensitive; setS({ ...s, auto_purge_sensitive: v }); save({ auto_purge_sensitive: v }); }}
-                        className="w-12 h-7 rounded-full relative transition-colors duration-200"
-                        style={{ background: s.auto_purge_sensitive ? 'var(--green)' : '#333' }}
+                        className="w-12 h-6 rounded flex items-center px-1 transition-colors"
+                        style={{ background: s.auto_purge_sensitive ? 'var(--red-dim)' : 'transparent', border: `1px solid ${s.auto_purge_sensitive ? 'var(--red)' : 'var(--border)'}` }}
                     >
-                        <div className="w-5 h-5 rounded-full bg-white absolute top-1 transition-all duration-200" style={{ left: s.auto_purge_sensitive ? '26px' : '4px' }}></div>
+                        <div className="w-4 h-4 rounded-sm transition-all" style={{ background: s.auto_purge_sensitive ? 'var(--red)' : '#333', transform: `translateX(${s.auto_purge_sensitive ? '22px' : '0'})` }}></div>
                     </button>
                 </div>
             </div>
 
             {/* Active config */}
-            <div className="mt-6 rounded-xl p-5" style={{ background: '#131313', border: '1px solid var(--border)' }}>
-                <span className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--muted)' }}>Active Config</span>
-                <div className="mt-3 flex gap-8 font-mono text-xs">
+            <div className="mt-6 rounded-lg p-5 flex items-center justify-between" style={{ background: '#110d0d', border: '1px solid var(--border)' }}>
+                <span className="text-[10px] font-bold uppercase tracking-widest flex gap-2 items-center" style={{ color: 'var(--muted)' }}>
+                    <span className="w-1.5 h-1.5 bg-[var(--green)]"></span>
+                    ACTIVE_SYS_STATE
+                </span>
+                <div className="flex gap-8 font-mono text-[10px] uppercase tracking-widest">
                     <div>
-                        <span className="block mb-1" style={{ color: 'var(--muted)' }}>model</span>
-                        <span style={{ color: 'var(--yellow)' }}>{s.default_model}</span>
+                        <span style={{ color: 'var(--muted)' }}>NODE: </span>
+                        <span style={{ color: 'var(--yellow)' }}>{s.default_model.split('/').pop()}</span>
                     </div>
                     <div>
-                        <span className="block mb-1" style={{ color: 'var(--muted)' }}>budget</span>
-                        <span style={{ color: s.strict_budget ? 'var(--green)' : 'var(--red)' }}>{s.strict_budget ? 'STRICT' : 'PERMISSIVE'}</span>
+                        <span style={{ color: 'var(--muted)' }}>LIMITER: </span>
+                        <span style={{ color: s.strict_budget ? 'var(--red)' : 'var(--muted)' }}>{s.strict_budget ? 'ENGAGED' : 'STANDBY'}</span>
                     </div>
                     <div>
-                        <span className="block mb-1" style={{ color: 'var(--muted)' }}>purge</span>
-                        <span style={{ color: s.auto_purge_sensitive ? 'var(--green)' : 'var(--muted)' }}>{s.auto_purge_sensitive ? 'ON' : 'OFF'}</span>
+                        <span style={{ color: 'var(--muted)' }}>PURGE: </span>
+                        <span style={{ color: s.auto_purge_sensitive ? 'var(--red)' : 'var(--muted)' }}>{s.auto_purge_sensitive ? 'ACTIVE' : 'DISABLED'}</span>
                     </div>
                 </div>
             </div>
