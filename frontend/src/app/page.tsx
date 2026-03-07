@@ -24,10 +24,10 @@ export default function Home() {
         </div>
 
         <div className="hidden md:flex items-center gap-8 text-sm font-medium" style={{ color: 'var(--muted)' }}>
-          <Link href="#features" className="hover:text-white transition-colors">Features</Link>
-          <Link href="#solutions" className="hover:text-white transition-colors">Solutions</Link>
-          <Link href="#docs" className="hover:text-white transition-colors">Documentation</Link>
-          <Link href="#pricing" className="hover:text-white transition-colors">Pricing</Link>
+          <Link href="/features" className="hover:text-white transition-colors">Features</Link>
+          <Link href="/solutions" className="hover:text-white transition-colors">Solutions</Link>
+          <Link href="/docs" className="hover:text-white transition-colors">Documentation</Link>
+          <Link href="/pricing" className="hover:text-white transition-colors">Pricing</Link>
         </div>
 
         <div className="flex items-center gap-4">
@@ -229,20 +229,20 @@ export default function Home() {
           <div>
             <h3 className="text-xs font-bold text-white uppercase tracking-widest mb-6">Product</h3>
             <ul className="space-y-4 text-[var(--muted)]">
-              <li><Link href="#features" className="hover:text-white transition-colors">Features</Link></li>
-              <li><Link href="#pricing" className="hover:text-white transition-colors">Pricing</Link></li>
-              <li><Link href="#security" className="hover:text-white transition-colors">Security</Link></li>
-              <li><Link href="#enterprise" className="hover:text-white transition-colors">Enterprise</Link></li>
+              <li><Link href="/features" className="hover:text-white transition-colors">Features</Link></li>
+              <li><Link href="/pricing" className="hover:text-white transition-colors">Pricing</Link></li>
+              <li><Link href="/security" className="hover:text-white transition-colors">Security</Link></li>
+              <li><Link href="/enterprise" className="hover:text-white transition-colors">Enterprise</Link></li>
             </ul>
           </div>
 
           <div>
             <h3 className="text-xs font-bold text-white uppercase tracking-widest mb-6">Resources</h3>
             <ul className="space-y-4 text-[var(--muted)]">
-              <li><Link href="#docs" className="hover:text-white transition-colors">Documentation</Link></li>
-              <li><Link href="#api" className="hover:text-white transition-colors">API Reference</Link></li>
-              <li><Link href="#blog" className="hover:text-white transition-colors">Blog</Link></li>
-              <li><Link href="#community" className="hover:text-white transition-colors">Community</Link></li>
+              <li><Link href="/docs" className="hover:text-white transition-colors">Documentation</Link></li>
+              <li><Link href="/api" className="hover:text-white transition-colors">API Reference</Link></li>
+              <li><Link href="/blog" className="hover:text-white transition-colors">Blog</Link></li>
+              <li><Link href="/community" className="hover:text-white transition-colors">Community</Link></li>
             </ul>
           </div>
 
@@ -250,9 +250,9 @@ export default function Home() {
             <h3 className="text-xs font-bold text-white uppercase tracking-widest mb-6">Connect</h3>
             <ul className="space-y-4 text-[var(--muted)]">
               <li><a href="https://github.com/hg-ppp-2807-dev/intent-scope" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">GitHub</a></li>
-              <li><Link href="#discord" className="hover:text-white transition-colors">Discord</Link></li>
-              <li><Link href="#linkedin" className="hover:text-white transition-colors">LinkedIn</Link></li>
-              <li><Link href="#support" className="hover:text-white transition-colors">Email Support</Link></li>
+              <li><Link href="/discord" className="hover:text-white transition-colors">Discord</Link></li>
+              <li><Link href="/linkedin" className="hover:text-white transition-colors">LinkedIn</Link></li>
+              <li><Link href="/support" className="hover:text-white transition-colors">Email Support</Link></li>
             </ul>
           </div>
         </div>
@@ -261,9 +261,9 @@ export default function Home() {
           <div>
             © 2026 IntentScope Inc. All rights reserved.
             <span className="mx-4">|</span>
-            <Link href="#privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <span className="mx-4">|</span>
-            <Link href="#terms" className="hover:text-white transition-colors">Terms of Service</Link>
+            <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
           </div>
           <div className="flex items-center gap-2 uppercase tracking-widest font-bold">
             <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
