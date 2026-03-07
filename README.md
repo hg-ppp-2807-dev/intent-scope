@@ -59,7 +59,7 @@ IntentScope is a **smart API gateway** that sits between your developers and LLM
 
 | Service | Stack | Port |
 |---------|-------|------|
-| **Frontend** | Next.js 15, React 19, Tailwind CSS 4, Clerk | `3000` |
+| **Frontend** | Next.js 15, React 19, Tailwind CSS 4, Recharts, Clerk | `3000` |
 | **API Gateway** | FastAPI, LiteLLM, SQLAlchemy (async), Alembic | `8000` |
 | **Token Validator** | Go, pgx connection pool | `8081` |
 | **Database** | PostgreSQL 15 | `5434` |
@@ -296,7 +296,7 @@ intent-scope/
 - [x] Next.js dashboard (Overview, Keys, Playground, Usage, Settings)
 - [x] Go token validator
 - [x] Docker deployment setup
-- [ ] Recharts integration for usage graphs
+- [x] Recharts integration for usage graphs
 - [ ] Stripe billing integration
 - [ ] Rate limiting per key
 - [ ] WebSocket streaming support
