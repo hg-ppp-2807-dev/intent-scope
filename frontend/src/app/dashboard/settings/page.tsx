@@ -4,10 +4,12 @@ import { useEffect, useState } from "react";
 import { useApi } from "@/lib/api";
 
 const MODELS = [
-    { value: "mistral/mistral-small-latest", label: "Mistral Small" },
-    { value: "mistral/mistral-large-latest", label: "Mistral Large" },
-    { value: "mistral/open-mistral-nemo", label: "Mistral Nemo" },
-    { value: "ollama/llama3.2", label: "Ollama · Llama 3.2" },
+    { value: "openrouter/google/gemma-2-9b-it:free", label: "⭐ Gemma 2 9B (Free)" },
+    { value: "openrouter/meta-llama/llama-3.1-8b-instruct:free", label: "⭐ Llama 3.1 8B (Free)" },
+    { value: "openrouter/mistralai/mistral-7b-instruct:free", label: "⭐ Mistral 7B (Free)" },
+    { value: "mistral/mistral-small-latest", label: "Mistral Small (API Key)" },
+    { value: "mistral/mistral-large-latest", label: "Mistral Large (API Key)" },
+    { value: "ollama/llama3.2", label: "Ollama · Llama 3.2 (Local)" },
 ];
 
 export default function SettingsPage() {

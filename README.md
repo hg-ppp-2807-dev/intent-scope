@@ -241,9 +241,28 @@ intent-scope/
 | `DATABASE_URL` | ✅ | PostgreSQL connection string |
 | `CLERK_SECRET_KEY` | ✅ | Clerk backend secret key |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | ✅ | Clerk frontend publishable key |
-| `MISTRAL_API_KEY` | ⚡ | Mistral AI API key (or use Ollama) |
-| `OLLAMA_URL` | ⚡ | Ollama endpoint (default: `http://localhost:11434`) |
+| `OPENROUTER_API_KEY` | ⭐ | OpenRouter key — gives access to **free** models (recommended) |
+| `MISTRAL_API_KEY` | ⚡ | Mistral AI API key (alternative to OpenRouter) |
+| `OLLAMA_URL` | ⚡ | Ollama endpoint, local only (default: `http://localhost:11434`) |
 | `NEXT_PUBLIC_API_URL` | ⚡ | Backend URL for frontend (default: `http://localhost:8000`) |
+
+### LLM Provider Priority
+
+The gateway auto-detects which provider to use:
+
+| Priority | Provider | Cost | Setup | Best For |
+|----------|----------|------|-------|----------|
+| 1️⃣ | **OpenRouter** | Free tier available | Get key at [openrouter.ai](https://openrouter.ai) | Production deployment |
+| 2️⃣ | **Mistral AI** | Pay-per-token | Get key at [console.mistral.ai](https://console.mistral.ai) | Higher quality responses |
+| 3️⃣ | **Ollama** | Completely free | Run `docker exec intentscope-ollama ollama pull llama3.2` | Local development only |
+
+### Production Database (Free Options)
+
+| Service | Free Tier | Notes |
+|---------|-----------|-------|
+| [**Neon**](https://neon.tech) | 0.5 GB, autoscale | Serverless PostgreSQL, best for this project |
+| [**Supabase**](https://supabase.com) | 500 MB | Includes auth (not needed, we use Clerk) |
+| [**Railway**](https://railway.app) | $5 credit/mo | PostgreSQL included in deploy |
 
 ---
 
