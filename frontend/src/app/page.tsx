@@ -74,22 +74,6 @@ export default function Home() {
             GitHub
           </a>
         </div>
-
-        {/* Tech stack */}
-        <div className="pt-10">
-          <p className="text-xs uppercase tracking-widest mb-4" style={{ color: '#444' }}>Built with</p>
-          <div className="flex items-center justify-center gap-6 text-xs font-mono" style={{ color: '#555' }}>
-            <span>FastAPI</span>
-            <span style={{ color: '#333' }}>·</span>
-            <span>Next.js</span>
-            <span style={{ color: '#333' }}>·</span>
-            <span>Go</span>
-            <span style={{ color: '#333' }}>·</span>
-            <span>LiteLLM</span>
-            <span style={{ color: '#333' }}>·</span>
-            <span>PostgreSQL</span>
-          </div>
-        </div>
       </div>
     </main>
   );
