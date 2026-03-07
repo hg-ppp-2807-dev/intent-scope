@@ -18,6 +18,7 @@ services:
         sync: false
       - key: OLLAMA_URL
         value: "https://api.openrouter.ai"  # Ollama can't run on Render
+    startCommand: "sh -c 'alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT'"
 
   # ── Go Token Validator ───────────────────────────────────────────
   - type: web
