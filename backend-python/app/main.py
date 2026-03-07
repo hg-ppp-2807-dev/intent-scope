@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.database import engine
-from app.routers import health, proxy
+from app.routers import health, proxy, keys, analytics, settings
 
 logger = structlog.get_logger()
 
@@ -37,4 +37,7 @@ app.add_middleware(
 )
 
 app.include_router(health.router, prefix="/health", tags=["health"])
+app.include_router(keys.router, prefix="/keys", tags=["keys"])
+app.include_router(analytics.router, prefix="/analytics", tags=["analytics"])
+app.include_router(settings.router, prefix="/settings", tags=["settings"])
 app.include_router(proxy.router, prefix="/v1", tags=["proxy"])
