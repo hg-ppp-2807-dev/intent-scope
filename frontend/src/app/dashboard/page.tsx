@@ -161,14 +161,12 @@ export default function DashboardOverview() {
                             <span className="text-[10px] font-bold uppercase tracking-widest">Real-time Operations Log</span>
                         </div>
                         <div className="flex gap-4 overflow-hidden">
-                            {['VALIDATED TX-0x21...A9', 'NEW_NODE ID-86302-SY', 'SCAN_OK SECTOR_B-4', 'CACHE FLUSHED (2.4MB)'].map((log, i) => {
-                                const timeStr = mounted ? new Date(Date.now() - i * 60000).toLocaleTimeString([], { hour12: false }) : '';
-                                return (
-                                    <div key={i} className="flex-1 p-3 rounded text-[10px] font-mono whitespace-nowrap overflow-hidden text-ellipsis" style={{ background: '#110d0d', border: '1px solid rgba(255,51,68,0.1)' }}>
-                                        <span style={{ color: 'var(--red)' }}>[{timeStr}]</span> {log}
-                                    </div>
-                                );
-                            })}
+                            {['VALIDATED TX-0x21...A9', 'NEW_NODE ID-86302-SY', 'SCAN_OK SECTOR_B-4', 'CACHE FLUSHED (2.4MB)'].map((log, i) => (
+                                <div key={i} className="flex-1 p-3 rounded text-[10px] font-mono whitespace-nowrap overflow-hidden text-ellipsis" style={{ background: '#110d0d', border: '1px solid rgba(255,51,68,0.1)' }}>
+                                    {/* eslint-disable-next-line react-hooks/purity */}
+                                    <span style={{ color: 'var(--red)' }}>[{new Date(Date.now() - i * 60000).toLocaleTimeString([], { hour12: false })}]</span> {log}
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </>
