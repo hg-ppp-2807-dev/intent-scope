@@ -110,6 +110,10 @@ func main() {
 	if databaseUrl == "" {
 		databaseUrl = "postgresql://postgres:postgres@localhost:5432/intentscope"
 	}
+
+	// Strip trailing whitespace/newlines from copied ENV vars
+	databaseUrl = strings.TrimSpace(databaseUrl)
+
 	// Strip +asyncpg because pgxpool only supports postgresql:// schemes
 	databaseUrl = strings.Replace(databaseUrl, "+asyncpg", "", 1)
 
