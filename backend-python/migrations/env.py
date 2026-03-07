@@ -21,10 +21,10 @@ target_metadata = Base.metadata
 
 
 def get_url() -> str:
-    url = os.getenv("DATABASE_URL")
-    if not url:
+    from app.core.database import DATABASE_URL
+    if not DATABASE_URL:
         raise ValueError("DATABASE_URL is not set")
-    return url
+    return DATABASE_URL
 
 
 def run_migrations_offline() -> None:
