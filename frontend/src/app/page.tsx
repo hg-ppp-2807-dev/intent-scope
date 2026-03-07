@@ -146,7 +146,7 @@ export default function Home() {
                 </svg>
               }
               title="Smart Routing"
-              desc="Route complex tasks to GPT-4 and simple ones to Llama-3 to optimize for cost and speed."
+              desc="Currently optimized for Mistral with dynamic routing to other providers coming soon."
             />
             <FeatureCard
               icon={
@@ -181,7 +181,7 @@ export default function Home() {
                   One API to rule them all. Switch providers, adjust latency preferences, and monitor costs without changing a single line of application code.
                 </p>
                 <ul className="space-y-5">
-                  <CheckListItem text="Support for OpenAI, Anthropic, Mistral, and more" />
+                  <CheckListItem text="Powered by Mistral (More models coming soon)" />
                   <CheckListItem text="Automatic failover to secondary regions" />
                   <CheckListItem text="PII redacting and prompt security" />
                 </ul>
@@ -259,7 +259,7 @@ export default function Home() {
 
         <div className="mx-auto max-w-6xl px-6 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] font-medium text-[var(--muted)]">
           <div>
-            © 2024 IntentScope Inc. All rights reserved.
+            © 2026 IntentScope Inc. All rights reserved.
             <span className="mx-4">|</span>
             <Link href="#privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <span className="mx-4">|</span>
