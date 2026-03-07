@@ -6,18 +6,12 @@
 
 Route, throttle, and observe every AI request with a single intelligent gateway.
 
-![Status](https://img.shields.io/badge/status-🚧%20In%20Development-orange?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.12-blue?style=flat-square&logo=python)
 ![Go](https://img.shields.io/badge/Go-1.22-00ADD8?style=flat-square&logo=go)
 ![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
 </div>
-
----
-
-> [!WARNING]
-> **This project is actively under development.** Features may change, break, or be incomplete. Not production-ready yet.
 
 ---
 
