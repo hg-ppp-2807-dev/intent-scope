@@ -225,34 +225,10 @@ export default function Home() {
             </div>
           </div>
 
-          <div>
-            <h3 className="text-xs font-bold text-white uppercase tracking-widest mb-6">Product</h3>
-            <ul className="space-y-4 text-[var(--muted)]">
-              <li><Link href="/features" className="hover:text-white transition-colors">Features</Link></li>
-              <li><Link href="/security" className="hover:text-white transition-colors">Security</Link></li>
-              <li><Link href="/enterprise" className="hover:text-white transition-colors">Enterprise</Link></li>
-            </ul>
-          </div>
 
-          <div>
-            <h3 className="text-xs font-bold text-white uppercase tracking-widest mb-6">Resources</h3>
-            <ul className="space-y-4 text-[var(--muted)]">
-              <li><Link href="/docs" className="hover:text-white transition-colors">Documentation</Link></li>
-              <li><Link href="/api" className="hover:text-white transition-colors">API Reference</Link></li>
-              <li><Link href="/blog" className="hover:text-white transition-colors">Blog</Link></li>
-              <li><Link href="/community" className="hover:text-white transition-colors">Community</Link></li>
-            </ul>
-          </div>
 
-          <div>
-            <h3 className="text-xs font-bold text-white uppercase tracking-widest mb-6">Connect</h3>
-            <ul className="space-y-4 text-[var(--muted)]">
-              <li><a href="https://github.com/hg-ppp-2807-dev/intent-scope" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">GitHub</a></li>
-              <li><Link href="/discord" className="hover:text-white transition-colors">Discord</Link></li>
-              <li><Link href="/linkedin" className="hover:text-white transition-colors">LinkedIn</Link></li>
-              <li><Link href="/support" className="hover:text-white transition-colors">Email Support</Link></li>
-            </ul>
-          </div>
+
+
         </div>
 
         <div className="mx-auto max-w-6xl px-6 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] font-medium text-[var(--muted)]">
