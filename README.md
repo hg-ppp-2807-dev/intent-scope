@@ -17,7 +17,7 @@ Route, throttle, and observe every AI request with a single intelligent gateway.
 
 ## ✨ What is IntentScope?
 
-IntentScope is a **smart API gateway** that sits between your developers and LLM providers (Mistral, Ollama, etc.). It automatically:
+IntentScope is a **smart API gateway** that sits between your developers and LLM providers (Groq, Mistral, Ollama, etc.). It automatically:
 
 - 🧠 **Analyzes intent** — classifies every prompt before forwarding it
 - 🚦 **Routes intelligently** — picks the cheapest or strongest model based on task complexity
@@ -40,10 +40,10 @@ IntentScope is a **smart API gateway** that sits between your developers and LLM
 │  Auth → Intent Analysis → Budget → Model Router     │
 └────────┬─────────────────────────┬──────────────────┘
          │                         │
-    ┌────▼────┐           ┌────────▼────────┐
-    │ Postgres │           │ Mistral / Ollama │
-    │  (5434)  │           │   LLM Providers  │
-    └────▲────┘           └─────────────────┘
+    ┌────▼────┐           ┌────────▼──────────────┐
+    │ Postgres │           │ Groq / Mistral / Ollama│
+    │  (5434)  │           │     LLM Providers      │
+    └────▲────┘           └───────────────────────┘
          │
     ┌────┴─────────┐
     │ Go Validator  │
@@ -70,7 +70,7 @@ IntentScope is a **smart API gateway** that sits between your developers and LLM
 - [Python](https://www.python.org/) ≥ 3.11
 - [Go](https://go.dev/) ≥ 1.22
 - [Clerk](https://dashboard.clerk.com) account (free tier works)
-- [Mistral AI](https://console.mistral.ai/) API key (free tier) **or** Ollama for local LLM
+- [Groq](https://console.groq.com) API key (free) **or** Mistral AI **or** Ollama for local LLM
 
 ### 1️⃣ Clone & Configure
 
@@ -160,10 +160,7 @@ This builds and starts all 5 containers:
 | `intentscope-validator` | ./backend-go | 8081 |
 | `intentscope-frontend` | ./frontend | 3000 |
 
-
-
-
-
+---
 
 ## 📁 Project Structure
 
@@ -208,21 +205,29 @@ intent-scope/
 | `DATABASE_URL` | ✅ | PostgreSQL connection string |
 | `CLERK_SECRET_KEY` | ✅ | Clerk backend secret key |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | ✅ | Clerk frontend publishable key |
-| `OPENROUTER_API_KEY` | ⭐ | OpenRouter key — gives access to **free** models (recommended) |
-| `MISTRAL_API_KEY` | ⚡ | Mistral AI API key (alternative to OpenRouter) |
+| `GROQ_API_KEY` | ⭐ | Groq API key — free, ultra-fast LLM inference (**recommended**) |
+| `MISTRAL_API_KEY` | ⚡ | Mistral AI API key (fallback if Groq not set) |
 | `OLLAMA_URL` | ⚡ | Ollama endpoint, local only (default: `http://localhost:11434`) |
 | `NEXT_PUBLIC_API_URL` | ⚡ | Backend URL for frontend (default: `http://localhost:8000`) |
 
 ### LLM Provider Priority
 
-The gateway auto-detects which provider to use:
+The gateway auto-detects which provider to use based on available API keys:
 
 | Priority | Provider | Cost | Setup | Best For |
 |----------|----------|------|-------|----------|
-| 1️⃣ | **OpenRouter** | Free tier available | Get key at [openrouter.ai](https://openrouter.ai) | Production deployment |
+| 1️⃣ | **Groq** | **Free** | Get key at [console.groq.com](https://console.groq.com) | Production — fast & free |
 | 2️⃣ | **Mistral AI** | Pay-per-token | Get key at [console.mistral.ai](https://console.mistral.ai) | Higher quality responses |
 | 3️⃣ | **Ollama** | Completely free | Run `docker exec intentscope-ollama ollama pull llama3.2` | Local development only |
 
+### Model Routing Logic
+
+| Task Type | Groq Model | Mistral Model |
+|-----------|-----------|---------------|
+| Light (QA, summarization, creative) | `llama-3.1-8b-instant` | `mistral-small-latest` |
+| Heavy (code gen, analysis, high-risk) | `llama-3.3-70b-versatile` | `mistral-large-latest` |
+
+---
 
 ## 🧪 API Endpoints
 
@@ -268,14 +273,12 @@ The gateway auto-detects which provider to use:
 - [x] Virtual API key CRUD
 - [x] Intent analysis with Mistral AI
 - [x] Smart proxy with budget enforcement
-- [x] Dynamic model routing
+- [x] Dynamic model routing (Groq → Mistral → Ollama)
 - [x] Analytics API
 - [x] Next.js dashboard (Overview, Keys, Playground, Usage, Settings)
 - [x] Go token validator
 - [x] Docker deployment setup
 - [x] Recharts integration for usage graphs
-
-
 
 <div align="center">
   <sub>Built with ❤️ by Pritam Priyabrata Palai</sub>
