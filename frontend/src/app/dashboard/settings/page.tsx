@@ -4,11 +4,10 @@ import { useEffect, useState } from "react";
 import { useApi } from "@/lib/api";
 
 const MODELS = [
-    // OpenRouter free tier (no API cost, recommended)
-    { value: "openrouter/google/gemma-2-9b-it:free",              label: "Gemma 2 9B · OpenRouter Free" },
-    { value: "openrouter/meta-llama/llama-3.1-8b-instruct:free",  label: "Llama 3.1 8B · OpenRouter Free" },
-    { value: "openrouter/deepseek/deepseek-r1:free",              label: "DeepSeek R1 · OpenRouter Free" },
-    { value: "openrouter/qwen/qwen3-8b:free",                     label: "Qwen3 8B · OpenRouter Free" },
+    // Groq — Free, ultra-fast (recommended)
+    { value: "groq/llama-3.1-8b-instant",    label: "Llama 3.1 8B · Groq Free (Fast)" },
+    { value: "groq/llama-3.3-70b-versatile", label: "Llama 3.3 70B · Groq Free (Powerful)" },
+    { value: "groq/gemma2-9b-it",            label: "Gemma 2 9B · Groq Free" },
     // Mistral (requires MISTRAL_API_KEY)
     { value: "mistral/mistral-small-latest", label: "Mistral Small · Mistral AI" },
     { value: "mistral/mistral-large-latest", label: "Mistral Large · Mistral AI" },
@@ -16,7 +15,8 @@ const MODELS = [
 
 export default function SettingsPage() {
     const api = useApi();
-    const [s, setS] = useState({ default_model: "mistral/mistral-small-latest", strict_budget: true, auto_purge_sensitive: false });
+    const [s, setS] = useState({ default_model: "groq/llama-3.1-8b-instant", strict_budget: true, auto_purge_sensitive: false });
+
     const [loading, setLoading] = useState(true);
     const [saved, setSaved] = useState(false);
 
