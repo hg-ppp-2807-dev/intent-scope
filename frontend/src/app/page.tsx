@@ -26,7 +26,7 @@ export default function Home() {
         <div className="hidden md:flex items-center gap-8 text-sm font-medium" style={{ color: 'var(--muted)' }}>
           <Link href="/features" className="hover:text-white transition-colors">Features</Link>
           <Link href="/solutions" className="hover:text-white transition-colors">Solutions</Link>
-          <Link href="/docs" className="hover:text-white transition-colors">Documentation</Link>
+          <a href="https://intent-scope-docs.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Documentation</a>
         </div>
 
         <div className="flex items-center gap-4">
@@ -111,7 +111,7 @@ export default function Home() {
             )}
 
             <a
-              href="https://github.com/hg-ppp-2807-dev/intent-scope.git"
+              href="https://intent-scope-docs.vercel.app"
               target="_blank" rel="noopener noreferrer"
               className="rounded-xl px-8 py-4 text-sm font-bold uppercase tracking-widest transition-all hover:bg-white/5"
               style={{ border: '1px solid #333', color: 'var(--muted)' }}
