@@ -4,8 +4,14 @@ import { useEffect, useState } from "react";
 import { useApi } from "@/lib/api";
 
 const MODELS = [
-    { value: "mistral/mistral-small-latest", label: "Mistral Small (Default)" },
-    { value: "mistral/mistral-large-latest", label: "Mistral Large (Reasoning)" },
+    // OpenRouter free tier (no API cost, recommended)
+    { value: "openrouter/google/gemma-2-9b-it:free",              label: "Gemma 2 9B · OpenRouter Free" },
+    { value: "openrouter/meta-llama/llama-3.1-8b-instruct:free",  label: "Llama 3.1 8B · OpenRouter Free" },
+    { value: "openrouter/deepseek/deepseek-r1:free",              label: "DeepSeek R1 · OpenRouter Free" },
+    { value: "openrouter/qwen/qwen3-8b:free",                     label: "Qwen3 8B · OpenRouter Free" },
+    // Mistral (requires MISTRAL_API_KEY)
+    { value: "mistral/mistral-small-latest", label: "Mistral Small · Mistral AI" },
+    { value: "mistral/mistral-large-latest", label: "Mistral Large · Mistral AI" },
 ];
 
 export default function SettingsPage() {

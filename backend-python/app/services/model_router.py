@@ -24,6 +24,23 @@ OLLAMA_MODELS = {
     "heavy": "ollama/llama3.2",
 }
 
+# ── Allowlist of currently-live models ───────────────────────────
+# Update this set whenever OpenRouter adds/removes free endpoints.
+# Any user-saved preference NOT in this set is silently re-mapped
+# to the provider's safe default to avoid 404 crashes.
+KNOWN_VALID_MODELS: set[str] = {
+    # OpenRouter free
+    "openrouter/google/gemma-2-9b-it:free",
+    "openrouter/meta-llama/llama-3.1-8b-instruct:free",
+    "openrouter/deepseek/deepseek-r1:free",
+    "openrouter/qwen/qwen3-8b:free",
+    # Mistral
+    "mistral/mistral-small-latest",
+    "mistral/mistral-large-latest",
+    # Ollama (local — always valid)
+    "ollama/llama3.2",
+}
+
 
 def _get_available_provider() -> str:
     """Detect which LLM provider is configured."""
@@ -41,6 +58,26 @@ def _get_tier_models(provider: str) -> dict:
         "mistral": MISTRAL_MODELS,
         "ollama": OLLAMA_MODELS,
     }.get(provider, OLLAMA_MODELS)
+
+
+def _validate_model(model: str | None, provider: str) -> str | None:
+    """Return the model if it is still valid, else fall back to provider default.
+
+    Prevents crashes when OpenRouter silently removes a free-tier endpoint
+    that was previously saved as a user preference.
+    """
+    if model is None:
+        return None
+    if model in KNOWN_VALID_MODELS:
+        return model
+    # Stale / removed model — log and fall back to provider default
+    import structlog
+    structlog.get_logger().warning(
+        "model_router.stale_model",
+        stored_model=model,
+        fallback=_get_tier_models(provider)["light"],
+    )
+    return None  # triggers auto-detection below
 
 
 def determine_target_model(
@@ -70,14 +107,22 @@ def determine_target_model(
     provider = _get_available_provider()
 
     if user_preferred_model:
-        base_model = user_preferred_model
-        # Detect provider from the model string
-        if "openrouter/" in base_model:
+        # Detect provider from the stored model string first so the
+        # validator can pick the right fallback if the model is stale.
+        if "openrouter/" in user_preferred_model:
             provider = "openrouter"
-        elif "mistral/" in base_model:
+        elif "mistral/" in user_preferred_model:
             provider = "mistral"
-        elif "ollama/" in base_model:
+        elif "ollama/" in user_preferred_model:
             provider = "ollama"
+
+        validated = _validate_model(user_preferred_model, provider)
+        if validated:
+            base_model = validated
+        else:
+            # Stale preference — use current provider's light default
+            tier = _get_tier_models(provider)
+            base_model = tier["light"]
     else:
         tier = _get_tier_models(provider)
         base_model = tier["light"]
