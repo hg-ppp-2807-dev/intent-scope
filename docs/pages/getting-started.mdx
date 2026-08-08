@@ -1,0 +1,138 @@
+---
+title: Getting Started
+---
+
+import { Steps, Callout } from 'nextra/components'
+
+# 🚀 Getting Started
+
+Get IntentScope running locally in under 10 minutes.
+
+## Prerequisites
+
+- [Docker Desktop](https://docs.docker.com/get-docker/) & Docker Compose
+- [Node.js](https://nodejs.org/) ≥ 20
+- [Python](https://www.python.org/) ≥ 3.11
+- [Go](https://go.dev/) ≥ 1.22
+- A [Clerk](https://dashboard.clerk.com) account (free tier)
+- A [Groq](https://console.groq.com) API key (free) — or Mistral AI / Ollama
+
+<Steps>
+
+### Clone & Configure
+
+```bash
+git clone https://github.com/hg-ppp-2807-dev/intent-scope.git
+cd intent-scope
+
+cp .env.example .env
+```
+
+Now open `.env` and fill in your keys:
+
+```env
+# Database
+DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5434/intentscope
+
+# Clerk Auth
+CLERK_SECRET_KEY=sk_test_...
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
+
+# LLM — pick at least one
+GROQ_API_KEY=gsk_...          # Recommended: free & fast
+MISTRAL_API_KEY=               # Alternative
+
+# Frontend
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+### Start Infrastructure
+
+```bash
+docker compose up -d
+```
+
+This starts **PostgreSQL** (port 5434) and **Ollama** (port 11434).
+
+```bash
+# Optional — pull a local LLM model (~2GB)
+docker exec intentscope-ollama ollama pull llama3.2
+```
+
+### Run Database Migrations
+
+```bash
+cd backend-python
+pip install -r requirements.txt
+alembic upgrade head
+```
+
+### Start the API Gateway
+
+```bash
+uvicorn app.main:app --reload --port 8000
+```
+
+Verify it's running:
+
+```bash
+curl http://localhost:8000/health
+# {"status":"healthy","db":"connected"}
+```
+
+Interactive API docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+
+### Start the Go Token Validator
+
+```bash
+cd backend-go
+go run main.go
+```
+
+The validator runs on port `8081` and provides a fast-path `/validate` endpoint.
+
+### Start the Frontend
+
+Create `frontend/.env.local`:
+
+```env
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
+CLERK_SECRET_KEY=sk_test_...
+NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) → Sign in → Dashboard ✅
+
+</Steps>
+
+## Your First API Call
+
+Once running, create a virtual API key in the dashboard and make a request:
+
+```bash
+curl -X POST http://localhost:8000/v1/chat/completions \
+  -H "Authorization: Bearer sk-intentscope-your-virtual-key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "default",
+    "messages": [{"role": "user", "content": "Explain async/await in Python"}]
+  }'
+```
+
+IntentScope will:
+1. Validate your virtual key
+2. Analyze the prompt intent (`code_gen`, high complexity)
+3. Route to the **heavy** model tier automatically
+4. Return the response with full usage tracking
+
+<Callout type="info">
+  Set `"model": "default"` to let IntentScope choose the best model automatically based on intent analysis.
+</Callout>
