@@ -26,7 +26,7 @@ export default function Home() {
         <div className="hidden md:flex items-center gap-8 text-sm font-medium" style={{ color: 'var(--muted)' }}>
           <Link href="/features" className="hover:text-white transition-colors">Features</Link>
           <Link href="/solutions" className="hover:text-white transition-colors">Solutions</Link>
-          <a href="https://intent-scope-docs.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Documentation</a>
+          <a href="https://intent-scope-docs-lake.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Documentation</a>
         </div>
 
         <div className="flex items-center gap-4">
