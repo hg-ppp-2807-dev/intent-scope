@@ -1,6 +1,6 @@
-import { DocsThemeConfig } from 'nextra-theme-docs'
+/** @type {import('nextra-theme-docs').DocsThemeConfig} */
 
-const config: DocsThemeConfig = {
+const config = {
   logo: (
     <span style={{ fontWeight: 800, fontSize: '1.2rem', letterSpacing: '-0.02em' }}>
       🔬 IntentScope
@@ -14,7 +14,7 @@ const config: DocsThemeConfig = {
     <>
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <meta name="description" content="IntentScope — Intent-driven adaptive scoping for LLM APIs" />
-      <title>IntentScope Docs</title>
+      <link rel="icon" href="/favicon.ico" />
     </>
   ),
   sidebar: {
@@ -25,7 +25,7 @@ const config: DocsThemeConfig = {
     text: (
       <span>
         MIT {new Date().getFullYear()} ©{' '}
-        <a href="https://github.com/hg-ppp-2807-dev" target="_blank">
+        <a href="https://github.com/hg-ppp-2807-dev" target="_blank" rel="noopener noreferrer">
           Pritam Priyabrata Palai
         </a>
       </span>
@@ -37,6 +37,8 @@ const config: DocsThemeConfig = {
       titleTemplate: '%s – IntentScope Docs',
     }
   },
+  // Disable last-modified git timestamps (suppresses shallow clone warning)
+  gitTimestamp: null,
 }
 
 export default config
