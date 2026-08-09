@@ -111,7 +111,7 @@ export default function Home() {
             )}
 
             <a
-              href="https://intent-scope-docs.vercel.app"
+              href="https://intent-scope-docs-lake.vercel.app"
               target="_blank" rel="noopener noreferrer"
               className="rounded-xl px-8 py-4 text-sm font-bold uppercase tracking-widest transition-all hover:bg-white/5"
               style={{ border: '1px solid #333', color: 'var(--muted)' }}
